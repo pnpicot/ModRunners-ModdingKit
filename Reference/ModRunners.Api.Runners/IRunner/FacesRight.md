@@ -1,10 +1,20 @@
 # IRunner.FacesRight property
 
-Facing right, or left.
+Facing right, or left. A runner this game plays can be turned: it is then drawn facing that way and aims its grapple and its items that way, as when it turns itself, until its own movement turns it again: running or steering in the air toward the other side, a swing, a wall jump or a super boost. A bot also runs the new way.
 
 ```csharp
-public bool FacesRight { get; }
+public bool FacesRight { get; set; }
 ```
+
+## Exceptions
+
+| exception | condition |
+| --- | --- |
+| InvalidOperationException | Set while the runner's slot is not played from this game ([`IsLocal`](../../ModRunners.Api.Lobbies/ISlot/IsLocal.md)), or once the runner no longer exists. |
+
+## Remarks
+
+The facing is not sent to the other games: they turn their copy of the runner by its movement.
 
 ## See Also
 
