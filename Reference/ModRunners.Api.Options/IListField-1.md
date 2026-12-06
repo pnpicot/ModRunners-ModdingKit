@@ -11,6 +11,7 @@ public interface IListField<T>
 | name | description |
 | --- | --- |
 | [Default](IListField-1/Default.md) { get; } | What a new item gets. |
+| [Description](IListField-1/Description.md) { get; set; } | What the field does, in a sentence or two, which the options page shows beside each item's field when the player points at it or selects it. Null shows nothing. |
 | [Id](IListField-1/Id.md) { get; } | What each item's value of the field is saved under. |
 | [Label](IListField-1/Label.md) { get; } | What the options page shows. |
 

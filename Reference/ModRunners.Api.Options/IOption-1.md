@@ -11,6 +11,7 @@ public interface IOption<T>
 | name | description |
 | --- | --- |
 | [Default](IOption-1/Default.md) { get; } |  |
+| [Description](IOption-1/Description.md) { get; set; } | What the option does, in a sentence or two, which the options page shows beside it when the player points at it or selects it. Null shows nothing. |
 | [Id](IOption-1/Id.md) { get; } | What the value is saved under. |
 | [Label](IOption-1/Label.md) { get; } | What the options page shows. |
 | [Value](IOption-1/Value.md) { get; set; } | The value in effect: the one the player chose, saved between starts, or [`Default`](./IOption-1/Default.md). A value the mod sets is saved at once. A number is rounded to the nearest step. |

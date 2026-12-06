@@ -11,7 +11,7 @@ public interface ILevelObject
 | name | description |
 | --- | --- |
 | [Area](ILevelObject/Area.md) { get; } | Where it was placed, from its top left corner, and its size, in level units. |
-| [Kind](ILevelObject/Kind.md) { get; } | What it is, as the level editor names it: `"Deco"`, `"TextDeco"`, `"SwitchBlock"` (a gate), `"Switch"` (a lever), `"Trigger"`, `"Checkpoint"`, `"LethalObstacle"` (spikes), `"Pickup"` (an item box)... |
+| [Kind](ILevelObject/Kind.md) { get; } | What it is, as the level editor names it: `"Deco"`, `"TextDeco"`, `"SwitchBlock"` (a gate), `"Switch"` (a lever), `"Trigger"`, `"Checkpoint"`, `"LethalObstacle"` (spikes), `"Pickup"` (an item pickup)... |
 | [Properties](ILevelObject/Properties.md) { get; } | Its properties by key, as the map's file holds them: texts, numbers and `"TRUE"` or `"FALSE"` alike. Keys are case-sensitive. |
 
 ## Remarks

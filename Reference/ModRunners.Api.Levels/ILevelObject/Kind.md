@@ -1,6 +1,6 @@
 # ILevelObject.Kind property
 
-What it is, as the level editor names it: `"Deco"`, `"TextDeco"`, `"SwitchBlock"` (a gate), `"Switch"` (a lever), `"Trigger"`, `"Checkpoint"`, `"LethalObstacle"` (spikes), `"Pickup"` (an item box)...
+What it is, as the level editor names it: `"Deco"`, `"TextDeco"`, `"SwitchBlock"` (a gate), `"Switch"` (a lever), `"Trigger"`, `"Checkpoint"`, `"LethalObstacle"` (spikes), `"Pickup"` (an item pickup)...
 
 ```csharp
 public string Kind { get; }

@@ -10,6 +10,7 @@ public interface IModContext
 
 | name | description |
 | --- | --- |
+| [DataFolder](IModContext/DataFolder.md) { get; } | A folder of the mod's own, `ModRunners/ModData/<Id>/`, for the files it keeps, such as runs it saves. It is made the first time it is read. The mod's install folder is not for its files: a file there changes the mod's hash, so a mod validated for online play would no longer be. |
 | [Drawing](IModContext/Drawing.md) { get; } | What the mod draws on the screen. |
 | [Game](IModContext/Game.md) { get; } | The running game. |
 | [Id](IModContext/Id.md) { get; } | The mod's identifier, which is also the name of its folder in `ModRunners/Mods/`. |

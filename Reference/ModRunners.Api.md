@@ -88,9 +88,19 @@
 
 | public type | description |
 | --- | --- |
+| interface [IImageColor](./ModRunners.Api.Levels/IImageColor.md) | A main color of an object image's art ([`Colors`](./ModRunners.Api.Levels/IObjectImage/Colors.md)). |
 | interface [ILevel](./ModRunners.Api.Levels/ILevel.md) | The map being played, from when it is built at the start of a match to the end of the match. Every round of the match plays on it. |
 | interface [ILevelObject](./ModRunners.Api.Levels/ILevelObject.md) | An object a mapper placed on the map in the level editor, besides its tiles: a deco, a text, a gate, a lever, a trigger zone, a checkpoint, spikes and the rest, as the map's file holds it. It is the same on every game, whatever the player's Quality option, which only leaves some decos undrawn. |
+| interface [IMechanism](./ModRunners.Api.Levels/IMechanism.md) | A part of the map whose state changes as runners play, such as a lever, a gate, a fall tile or an item pickup, or something a runner dropped on the map. The game puts the map's mechanisms back only when the map loads. |
+| interface [IObjectImage](./ModRunners.Api.Levels/IObjectImage.md) | An image of the map objects ([`ObjectImage`](./ModRunners.Api.Levels/ObjectImage.md)), and the main colors of its art. |
+| interface [IObjectLooks](./ModRunners.Api.Levels/IObjectLooks.md) | The looks of the map objects: the images their parts draw. An image is the same for every object that draws it, of one kind or of several, in matches, Solo runs and the level editor alike. |
+| struct [LaserColors](./ModRunners.Api.Levels/LaserColors.md) | The colors of a laser's beam and of the particles where the beam ends. Each color's alpha is its opacity. |
 | class [LevelChangedEventArgs](./ModRunners.Api.Levels/LevelChangedEventArgs.md) | The level that was closed, and the one that was built. |
+| class [LevelState](./ModRunners.Api.Levels/LevelState.md) | The state of a level's mechanisms and of what runners dropped on it at one moment, from [`CaptureState`](./ModRunners.Api.Levels/ILevel/CaptureState.md), to put back with [`Restore`](./ModRunners.Api.Levels/ILevel/Restore.md). |
+| class [MapId](./ModRunners.Api.Levels/MapId.md) | Which map a level is, as the game tells maps apart: by where it comes from and its number there. Two maps can share a title, never a source and a number. |
+| enum [MapSource](./ModRunners.Api.Levels/MapSource.md) | Where a map comes from, which tells what its [`Number`](./ModRunners.Api.Levels/MapId/Number.md) is. |
+| enum [MechanismKind](./ModRunners.Api.Levels/MechanismKind.md) | What a mechanism is. |
+| enum [ObjectImage](./ModRunners.Api.Levels/ObjectImage.md) | An image of the map objects: the art that the objects of one kind, or of several, draw. It is the same for every object that draws it, so a change to it reaches every one of them ([`IObjectLooks`](./ModRunners.Api.Levels/IObjectLooks.md)). |
 | enum [Stage](./ModRunners.Api.Levels/Stage.md) | The stage a map is set in, named by the map's file. It picks the map's backdrop, the image that fills the screen behind it, and its scenery. |
 
 ## ModRunners.Api.Lobbies namespace
@@ -176,6 +186,7 @@
 | interface [IRunner](./ModRunners.Api.Runners/IRunner.md) | The character a slot's player, bot or replay controls in a match. A runner is created at the match's first countdown and kept for every round, until its player leaves or the match closes. Read it from [`Runner`](./ModRunners.Api.Lobbies/ISlot/Runner.md) when needed: once its player left, a runner kept from before keeps its last values. |
 | interface [IRunnerPopup](./ModRunners.Api.Runners/IRunnerPopup.md) | A text shown above a runner with [`ShowPopup`](./ModRunners.Api.Runners/IRunner/ShowPopup.md). |
 | interface [IRunningRules](./ModRunners.Api.Runners/IRunningRules.md) | How a runner speeds up and slows down on the ground. A runner holding a direction accelerates by the band its speed is in: [`SlowRunAcceleration`](./ModRunners.Api.Runners/IRunningRules/SlowRunAcceleration.md) up to [`SlowRunSpeed`](./ModRunners.Api.Runners/IRunningRules/SlowRunSpeed.md), [`RunAcceleration`](./ModRunners.Api.Runners/IRunningRules/RunAcceleration.md) up to [`RunSpeed`](./ModRunners.Api.Runners/IRunningRules/RunSpeed.md), and above it, it slows down by [`OverspeedDeceleration`](./ModRunners.Api.Runners/IRunningRules/OverspeedDeceleration.md), so it settles at [`RunSpeed`](./ModRunners.Api.Runners/IRunningRules/RunSpeed.md). Boosting moves where it settles up to [`HighSpeed`](./ModRunners.Api.Runners/IRunningRules/HighSpeed.md) ([`IBoostRules`](./ModRunners.Api.Runners/IBoostRules.md)). |
+| interface [IRunRecording](./ModRunners.Api.Runners/IRunRecording.md) | A runner's run, frame by frame: where the runner was, how it moved, how it looked and the controls it held at each update of the world, from [`StartRecording`](./ModRunners.Api.Runners/IRunner/StartRecording.md). Its clock is the world's: it stands still while the game is paused, as a Solo run's lap time does. |
 | interface [ISlideRules](./ModRunners.Api.Runners/ISlideRules.md) | The slide, which lasts while its button is held and the runner moves, slowing it down. |
 | interface [ISwingRules](./ModRunners.Api.Runners/ISwingRules.md) | The swing on the grapple's rope, which ignores gravity and the directions held, and lets go by itself near the top of its arc. |
 | struct [RopeColors](./ModRunners.Api.Runners/RopeColors.md) | The two lines a grapple's rope is drawn with. |
@@ -183,6 +194,7 @@
 | enum [RunnerAction](./ModRunners.Api.Runners/RunnerAction.md) | Something a runner does, or that happens to it, as it moves. |
 | [Flags] enum [RunnerControls](./ModRunners.Api.Runners/RunnerControls.md) | The controls a runner is played with: the keys or buttons its player presses, or a bot's choices in their place. Several are held at once. |
 | struct [RunnerOutline](./ModRunners.Api.Runners/RunnerOutline.md) | A line drawn around a runner's character, behind it, following the shape of its current animation frame, not its hitbox. The game draws none. |
+| class [RunnerState](./ModRunners.Api.Runners/RunnerState.md) | What a runner is at one moment, from [`CaptureState`](./ModRunners.Api.Runners/IRunner/CaptureState.md), to put back with [`Restore`](./ModRunners.Api.Runners/IRunner/Restore.md): where it is and how it moves, its jumps, wall hang, slide, boost and grapple, the hits and effects on it, its item and what its items sent out, its progress along the lap, the controls it holds, and how it is drawn. |
 
 ## ModRunners.Api.Screens namespace
 
@@ -214,6 +226,17 @@
 | enum [SearchDistanceMode](./ModRunners.Api.Settings/SearchDistanceMode.md) | How matchmaking uses the [`SearchDistance`](./ModRunners.Api.Settings/SearchDistance.md), as the Game page shows it next to the distance. |
 | class [SettingChangedEventArgs&lt;T&gt;](./ModRunners.Api.Settings/SettingChangedEventArgs-1.md) | A setting's value in effect, before and after a change. |
 | enum [WindowMode](./ModRunners.Api.Settings/WindowMode.md) | How the game's window covers the screen, as the Graphics page's "Window Mode" sets it. |
+
+## ModRunners.Api.SoloRuns namespace
+
+| public type | description |
+| --- | --- |
+| interface [IGhost](./ModRunners.Api.SoloRuns/IGhost.md) | A ghost of the Solo run: a runner that replays a run. A mod's ghost replays a recording frame by frame, at the times it was recorded, wears the player's character, in the variant of the game's ghost until its [`Variant`](./ModRunners.Api.SoloRuns/IGhost/Variant.md) is set, and nothing on the map touches it: it takes no item pickup or Boosta Coke, sets off no trigger, and no tackle or item reaches it. The game's own ghost replays the map's best lap, from its frames when ModRunners recorded them, else as the game plays it. |
+| interface [ISoloRun](./ModRunners.Api.SoloRuns/ISoloRun.md) | The Solo run being played: the player alone on a map, timing laps. The game times every lap from GO, keeps the best one, and puts the player back at the start when the lap is reset. A map without a track has no laps. |
+| class [LapCompletedEventArgs](./ModRunners.Api.SoloRuns/LapCompletedEventArgs.md) | A lap of the Solo run completed. |
+| class [LapResetEventArgs](./ModRunners.Api.SoloRuns/LapResetEventArgs.md) | The lap of the Solo run reset, and the lap it cut short. |
+| class [LapStartedEventArgs](./ModRunners.Api.SoloRuns/LapStartedEventArgs.md) | A lap of the Solo run starting. |
+| class [SoloRunState](./ModRunners.Api.SoloRuns/SoloRunState.md) | The state of a Solo run at one moment, from [`CaptureState`](./ModRunners.Api.SoloRuns/ISoloRun/CaptureState.md), to put back with [`Restore`](./ModRunners.Api.SoloRuns/ISoloRun/Restore.md): the lap under way, the last lap's time, and the camera's view. |
 
 ## ModRunners.Api.Sounds namespace
 

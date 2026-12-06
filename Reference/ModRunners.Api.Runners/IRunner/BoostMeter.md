@@ -1,10 +1,17 @@
 # IRunner.BoostMeter property
 
-What its boost meter holds, from 0 to [`MaxBoostMeter`](./MaxBoostMeter.md).
+What its boost meter holds, from 0 to [`MaxBoostMeter`](./MaxBoostMeter.md). Setting it fills or empties the meter, its team's when they share one.
 
 ```csharp
-public float BoostMeter { get; }
+public float BoostMeter { get; set; }
 ```
+
+## Exceptions
+
+| exception | condition |
+| --- | --- |
+| ArgumentOutOfRangeException | The value set is not from 0 to [`MaxBoostMeter`](./MaxBoostMeter.md). |
+| InvalidOperationException | Set while the runner's slot is not played from this game ([`IsLocal`](../../ModRunners.Api.Lobbies/ISlot/IsLocal.md)), or once the runner no longer exists. |
 
 ## Remarks
 

@@ -40,6 +40,18 @@ color.Changed += (_, e) => context.Log.Write($"From {e.Previous} to {e.Current}"
 
 See [ExampleOptions](../Examples/ExampleOptions).
 
+## Descriptions
+
+Give an option a sentence or two that says what it does, and the options panel shows it beside the option while the player points at it or selects it:
+
+```csharp
+var size = options.Number("Size", "Size (%)", 100, 50, 200, 10);
+
+size.Description = "The text's size, in percent of the font's own.";
+```
+
+A list's fields take a description the same way. Say what a number's unit is, and what a value does in the game, rather than repeating the label. Descriptions need ModRunners 0.8 or later.
+
 ## Groups
 
 A mod with many options can group them. Each group gets its own tab on the options page:
