@@ -13,6 +13,7 @@ public interface IMainMenu
 | [Multiplayer](IMainMenu/Multiplayer.md) { get; } | The Multiplayer page's buttons. |
 | [Practice](IMainMenu/Practice.md) { get; } | The Practice page's buttons. |
 | [AddButton](IMainMenu/AddButton.md)(…) | Adds a button under one of the game's, in the style of that button's group. The buttons above it move up to make room, so the bottom button stays in place. Buttons added under the same game button are placed in the order they were added. |
+| [AddListPage](IMainMenu/AddListPage.md)(…) | Makes a page in the look of the Mods page, which a mod opens with [`Open`](./IListPage/Open.md), such as from a button it adds. |
 
 ## See Also
 

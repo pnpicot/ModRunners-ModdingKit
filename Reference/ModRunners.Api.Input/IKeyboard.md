@@ -1,6 +1,6 @@
 # IKeyboard interface
 
-The keyboard, as gameplay reads it. Keys reach mods while the game's window is active, and while neither the chat, a popup, the player info nor the pause menu takes them.
+The keyboard, as gameplay reads it, with the mouse's buttons and wheel and the controllers' buttons as keys (MouseLeft to MouseWheelDown, ControllerA to ControllerRight). Keys reach mods while the game's window is active, and while neither the chat, a popup, the player info nor the pause menu takes them.
 
 ```csharp
 public interface IKeyboard

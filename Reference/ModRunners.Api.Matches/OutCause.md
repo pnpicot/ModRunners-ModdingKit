@@ -1,6 +1,6 @@
 # OutCause enumeration
 
-How a runner went out of a round. Every elimination is the camera's: the game keeps no cause, so it is read from the runner as it goes out.
+How a runner went out of a round. Every elimination of the race is the camera's: the game keeps no cause, so it is read from the runner as it goes out, as this game saw it.
 
 ```csharp
 public enum OutCause
@@ -10,10 +10,12 @@ public enum OutCause
 
 | name | value | description |
 | --- | --- | --- |
-| LeftBehind | `0` | Left behind by the camera. |
+| LeftBehind | `0` | Left behind by the camera: off the screen until its grace ran out ([`OffScreenTimeLeft`](../ModRunners.Api.Runners/IRunner/OffScreenTimeLeft.md)), counted 4 times faster in last place. |
 | SuddenDeath | `1` | Left behind while sudden death shrank the camera. |
 | Fell | `2` | Fell into the bottom of the level. |
-| KnockedOut | `3` | Knocked out by spikes, a saw, a laser or an explosion, then lost by the camera. Hazards knock out only in a ranked match or with the Lethal Spikes modifier; otherwise they stun. On another game, a stunned runner's knock-out is not told, so it shows as LeftBehind or Fell there. |
+| KnockedOut | `3` | Knocked out by spikes, a saw or a laser ([`KnockedOutBy`](../ModRunners.Api.Runners/IRunner/KnockedOutBy.md)), or by a mod, then lost by the camera at once. Hazards knock out only in a ranked match or with the Lethal Spikes modifier; otherwise they stun. On another game, a stunned runner's knock-out is not told, so it shows as LeftBehind or Fell there. |
+| LastPlace | `4` | Off the screen in last place, out at once without a grace. Only the game that decided the elimination tells it ([`IsDecidedHere`](./RunnerOutEventArgs/IsDecidedHere.md)); the others see LeftBehind. |
+| Mod | `5` | Eliminated by a mod on this game ([`Eliminate`](../ModRunners.Api.Runners/IRunner/Eliminate.md)). The other games see it as their camera does. |
 
 ## See Also
 

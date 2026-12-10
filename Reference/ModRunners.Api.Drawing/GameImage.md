@@ -19,6 +19,8 @@ public enum GameImage
 | ArrowRight | `6` | The game's triangle arrow pointing right, 50 × 60. |
 | ArrowLeftHighlighted | `7` | ArrowLeft, highlighted with an outline. |
 | ArrowRightHighlighted | `8` | ArrowRight, highlighted with an outline. |
+| Point | `9` | The HUD's star of a point scored, a blue disc in a star, without the number the HUD writes on it, 90 × 90. |
+| UnscoredPoint | `10` | The HUD's outline of a point not scored yet, which the HUD shows at 20 % opacity, 90 × 90. |
 
 ## See Also
 

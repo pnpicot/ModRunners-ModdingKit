@@ -10,6 +10,7 @@ public sealed class KeyPressedEventArgs : EventArgs
 
 | name | description |
 | --- | --- |
+| [Combination](KeyPressedEventArgs/Combination.md) { get; } | The key with the modifiers held as it went down, besides the key itself. Compared with a [`KeyCombination`](./KeyCombination.md), Ctrl + Z matches Ctrl + Z only, never Z. |
 | [Key](KeyPressedEventArgs/Key.md) { get; } |  |
 
 ## See Also

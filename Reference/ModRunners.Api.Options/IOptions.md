@@ -16,6 +16,7 @@ public interface IOptions
 | [Group](IOptions/Group.md)(…) | Options the options page shows together, under a tab of their own named *label*. Once the mod has options in two tabs, the options declared outside any group are under a tab named General. The tabs are in the order of their first option. |
 | [Heading](IOptions/Heading.md)(…) | An uneditable text on the options page, such as a title over the options declared after it. It holds no value. |
 | [Key](IOptions/Key.md)(…) | A key of the keyboard. None is no key. |
+| [KeyBinds](IOptions/KeyBinds.md)(…) | The binds of an action: up to [`MaxCount`](../ModRunners.Api.Input/KeyBinds/MaxCount.md) keys, each with the modifiers held with it, such as Ctrl + Shift + A, which the options page adds and removes one by one. A value saved by [`Key`](./IOptions/Key.md) under the same id reads as that key alone. Its [`Places`](./IKeyBindsOption/Places.md) say where the action acts. |
 | [List](IOptions/List.md)(…) | A list: the player adds and removes its items, up to *maxItems*. Its fields and its default items are declared on it next, in [`OnLoad`](../ModRunners.Api/IMod/OnLoad.md). |
 | [Number](IOptions/Number.md)(…) | A number from *min* to *max*, in steps of *step* from *min*. A value between two steps is rounded to the nearest. |
 | [OnOff](IOptions/OnOff.md)(…) | An option that is on or off. |

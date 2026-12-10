@@ -10,6 +10,7 @@ public interface ISounds
 
 | name | description |
 | --- | --- |
+| [MasterVolume](ISounds/MasterVolume.md) { get; set; } | The volume of everything the game plays, music included, from 0, silent, to 1, the default, over the volumes of the audio settings. It is not saved. |
 | [Rules](ISounds/Rules.md) { get; } | How each sound sounds for every runner, unless a runner has its own values ([`Sounds`](../ModRunners.Api.Runners/IRunner/Sounds.md) ) |
 | event [Played](ISounds/Played.md) | Raised on the game's thread each time this game plays a sound, just after it starts. It is not raised when the game plays no sound, as when it found no audio device. |
 | [Play](ISounds/Play.md)(…) | Plays a runner's copy of a sound on this game, as the game plays it, with the runner's values. |

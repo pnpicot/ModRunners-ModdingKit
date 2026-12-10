@@ -1,6 +1,6 @@
 # Key enumeration
 
-A key of the keyboard. `D0` to `D9` are the digits above the letters, `NumPad0` to `NumPad9` the numeric keypad's, and the `Oem` keys are punctuation keys whose symbols depend on the keyboard's layout.
+A key of the keyboard, a button or wheel direction of the mouse (MouseLeft to MouseWheelDown), or a button of a controller (ControllerA to ControllerRight). `D0` to `D9` are the digits above the letters, `NumPad0` to `NumPad9` the numeric keypad's, and the `Oem` keys are punctuation keys whose symbols depend on the keyboard's layout.
 
 ```csharp
 public enum Key
@@ -168,6 +168,29 @@ public enum Key
 | Zoom | `251` |  |
 | Pa1 | `253` |  |
 | OemClear | `254` |  |
+| MouseLeft | `193` | The mouse's left button. The mouse's buttons and wheel have key codes that no keyboard produces, so that a key option and [`IKeyboard`](./IKeyboard.md) take them as keys. |
+| MouseRight | `194` | The mouse's right button. |
+| MouseMiddle | `195` | The mouse's middle button, a press of the wheel. |
+| MouseBack | `196` | The mouse's back side button, often called mouse 4. |
+| MouseForward | `197` | The mouse's forward side button, often called mouse 5. |
+| MouseWheelUp | `198` | The wheel turned away from the player: down for the frame it turns in, released at the next one. |
+| MouseWheelDown | `199` | The wheel turned toward the player: down for the frame it turns in, released at the next one. |
+| ControllerA | `200` | The A button of any connected controller. The controllers' buttons have key codes that no keyboard produces, so that a key option and [`IKeyboard`](./IKeyboard.md) take them as keys. |
+| ControllerB | `201` | The B button of any connected controller. |
+| ControllerX | `204` | The X button of any connected controller. |
+| ControllerY | `205` | The Y button of any connected controller. |
+| ControllerLeftShoulder | `206` | The left shoulder button of any connected controller. |
+| ControllerRightShoulder | `207` | The right shoulder button of any connected controller. |
+| ControllerLeftTrigger | `208` | The left trigger of any connected controller, pressed past its threshold. |
+| ControllerRightTrigger | `209` | The right trigger of any connected controller, pressed past its threshold. |
+| ControllerBack | `210` | The Back, View or Select button of any connected controller. |
+| ControllerStart | `211` | The Start or Menu button of any connected controller. |
+| ControllerLeftStick | `212` | A press of the left stick of any connected controller. |
+| ControllerRightStick | `213` | A press of the right stick of any connected controller. |
+| ControllerUp | `214` | Up on the D-pad of any connected controller. |
+| ControllerDown | `215` | Down on the D-pad of any connected controller. |
+| ControllerLeft | `216` | Left on the D-pad of any connected controller. |
+| ControllerRight | `217` | Right on the D-pad of any connected controller. |
 
 ## See Also
 

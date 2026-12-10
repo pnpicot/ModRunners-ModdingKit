@@ -10,6 +10,9 @@ public interface ISlot
 
 | name | description |
 | --- | --- |
+| [Character](ISlot/Character.md) { get; } | The character the slot plays, or null for an empty slot. |
+| [CharacterVariant](ISlot/CharacterVariant.md) { get; } | The skin variant of [`Character`](./ISlot/Character.md) the slot plays. |
+| [HighlightedMap](ISlot/HighlightedMap.md) { get; } | The map the slot highlights in the map selection: an official map of the grid, or a map of the workshop list ([`WorkshopList`](./ILobby/WorkshopList.md)). Null on the other screens, on the grid's random tiles, and before the slot highlights a map whose details Steam has sent. On the game options bar, it is the map the slot highlighted before. |
 | [Index](ISlot/Index.md) { get; } | The slot's position in [`Slots`](./ILobby/Slots.md), from 0. |
 | [IsBot](ISlot/IsBot.md) { get; } |  |
 | [IsEmpty](ISlot/IsEmpty.md) { get; } | No player and no bot play it: it is open, closed, or waiting for a player online. |
@@ -19,6 +22,7 @@ public interface ISlot
 | [PointsToWin](ISlot/PointsToWin.md) { get; set; } | The points that win the match for this slot: the lobby's [`PointsToWin`](./ILobby/PointsToWin.md), or its team's ([`TeamPointsToWin`](./ILobby/TeamPointsToWin.md)), unless a mod gives it its own, from 1 to 255. A round's winner wins the match once its score reaches its own slot's value. |
 | [Runner](ISlot/Runner.md) { get; } | The slot's runner. Null before the match's first countdown, after the slot's player left, outside matches, and for an empty slot. |
 | [Score](ISlot/Score.md) { get; set; } | The points it scored in the match, or its team's for a team. A round's points are given when it ends ([`RoundEnded`](../ModRunners.Api.Matches/IMatch/RoundEnded.md)), and [`RoundWon`](../ModRunners.Api.Matches/IMatch/RoundWon.md) decides how many. |
+| [SteamId](ISlot/SteamId.md) { get; } | The Steam id (SteamID64) of the player of the slot, which tells the same player apart across matches whatever their name. Null for a bot or an empty slot. The extra players of one computer share its account's id. |
 | [Team](ISlot/Team.md) { get; } | The slot's team, or null when it plays alone. |
 | [Teammate](ISlot/Teammate.md) { get; } | The other slot of its team when its team is a pair, or null when it plays alone or in a larger team ([`Team`](./ISlot/Team.md)). A team shares one score. |
 | [AddBot](ISlot/AddBot.md)(…) | Puts a bot in the slot, as its Add Bot option does: a random character no other slot has, or one another slot has when none is left. The bot is played from this game, and gets ready when this game's players do. |

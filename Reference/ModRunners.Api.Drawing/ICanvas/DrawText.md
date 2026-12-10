@@ -1,9 +1,9 @@
 # ICanvas.DrawText method
 
-Draws one or more lines of text, separated by `\n`.
+Draws one or more lines of text, separated by `\n`. The font is made at the size the text takes on the screen, so that it stays sharp at any size and resolution.
 
 ```csharp
-public void DrawText(string text, Point position, Font font, Color color, Layer layer)
+public void DrawText(string text, Point position, Font font, float size, Color color, Layer layer)
 ```
 
 | parameter | description |
@@ -11,8 +11,15 @@ public void DrawText(string text, Point position, Font font, Color color, Layer 
 | text |  |
 | position | The top left corner of the text. |
 | font |  |
+| size | The size in points, in the layer's units: a 12 point text is about 15 units high. Sizes above 48 points are made in steps of 4 points at the screen's size. |
 | color |  |
 | layer |  |
+
+## Exceptions
+
+| exception | condition |
+| --- | --- |
+| ArgumentOutOfRangeException | *size* is not above 0 and at most 300, or *font* is not a font. |
 
 ## See Also
 

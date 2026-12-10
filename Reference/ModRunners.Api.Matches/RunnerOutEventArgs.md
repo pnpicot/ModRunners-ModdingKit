@@ -11,7 +11,8 @@ public sealed class RunnerOutEventArgs : EventArgs
 | name | description |
 | --- | --- |
 | [Cause](RunnerOutEventArgs/Cause.md) { get; } | How it went out, as this game saw it. |
-| [Runner](RunnerOutEventArgs/Runner.md) { get; } |  |
+| [IsDecidedHere](RunnerOutEventArgs/IsDecidedHere.md) { get; } | Whether this game decided the elimination: its own runner, a mod here, or the runner of a lagging player, which the referee's or the leader's game eliminates by its own camera. Otherwise the runner's own game told it. |
+| [Runner](RunnerOutEventArgs/Runner.md) { get; } | The runner eliminated. Its state is still the one it went out with: [`TumbleCause`](../ModRunners.Api.Runners/IRunner/TumbleCause.md), [`FrozenBy`](../ModRunners.Api.Runners/IRunner/FrozenBy.md), [`PulledBy`](../ModRunners.Api.Runners/IRunner/PulledBy.md) and [`KnockedOutBy`](../ModRunners.Api.Runners/IRunner/KnockedOutBy.md) tell what was happening to it. |
 
 ## See Also
 

@@ -10,6 +10,7 @@ public interface IDrawing
 
 | name | description |
 | --- | --- |
+| [Order](IDrawing/Order.md) { get; set; } | Where this mod's drawings go among the other mods' on the same layer: a mod with a higher order draws later, over those with a lower one. 0 by default; mods with the same order draw in the order they were loaded. |
 | event [Draw](IDrawing/Draw.md) | Raised on the game's thread once per frame, before the game draws it. Nothing drawn lasts longer than the frame, so a drawing that should stay is drawn again at each frame. |
 | [GameImage](IDrawing/GameImage.md)(…) | An image of the game's menus. |
 | [LoadImage](IDrawing/LoadImage.md)(…) | Loads a PNG image from the mod's folder. The file is read at once, and turned into a texture the first time the image is drawn. |

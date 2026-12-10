@@ -1,5 +1,7 @@
 # RunnerOutEventArgs.Runner property
 
+The runner eliminated. Its state is still the one it went out with: [`TumbleCause`](../../ModRunners.Api.Runners/IRunner/TumbleCause.md), [`FrozenBy`](../../ModRunners.Api.Runners/IRunner/FrozenBy.md), [`PulledBy`](../../ModRunners.Api.Runners/IRunner/PulledBy.md) and [`KnockedOutBy`](../../ModRunners.Api.Runners/IRunner/KnockedOutBy.md) tell what was happening to it.
+
 ```csharp
 public IRunner Runner { get; }
 ```

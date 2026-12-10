@@ -10,6 +10,7 @@ public sealed class MapId : IEquatable<MapId>
 
 | name | description |
 | --- | --- |
+| [MapId](MapId/MapId.md)(…) | A map named by where it comes from and its number there, such as one a mod saved. |
 | [Number](MapId/Number.md) { get; } | The game's number of one of its own maps, the published id of a workshop map, or the file id of an unpublished one. |
 | [Source](MapId/Source.md) { get; } |  |
 | [Title](MapId/Title.md) { get; } | The map's title, as its file holds it. |

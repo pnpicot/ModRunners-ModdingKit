@@ -1,6 +1,6 @@
 # Font enumeration
 
-The game's fonts, by family and size in points. A 12 point font is about 15 pixels high. The game's language can add fallback faces for its characters.
+The game's font families, drawn at any size ([`DrawText`](./ICanvas/DrawText.md)). The game's language can add fallback faces for its characters.
 
 ```csharp
 public enum Font
@@ -10,24 +10,13 @@ public enum Font
 
 | name | value | description |
 | --- | --- | --- |
-| Default12 | `0` | The game's default font, for most of its text. |
-| Default16 | `1` |  |
-| Default18 | `2` |  |
-| Kooky12 | `3` |  |
-| Kooky16 | `4` |  |
-| Kooky18 | `5` |  |
-| Kooky22 | `6` |  |
-| Kooky30 | `7` |  |
-| Kooky40 | `8` |  |
-| Kooky55 | `9` |  |
-| Kooky64 | `10` |  |
-| Lobster16 | `11` |  |
-| Lobster22 | `12` |  |
-| Cocktail30 | `13` |  |
-| Cocktail40 | `14` |  |
-| Cyrillic40 | `15` |  |
-| Tf2Build40 | `16` |  |
-| Digital30 | `17` | A digital clock font, with digits of equal width. |
+| Default | `0` | The game's default font, for most of its text. |
+| Kooky | `1` | The rounded font of the game's titles, buttons and HUD. |
+| Lobster | `2` |  |
+| Cocktail | `3` |  |
+| Cyrillic | `4` |  |
+| Tf2Build | `5` |  |
+| Digital | `6` | A digital clock font, with digits of equal width. |
 
 ## See Also
 

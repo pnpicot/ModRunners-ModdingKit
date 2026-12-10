@@ -1,9 +1,9 @@
 # ICanvas.MeasureText method
 
-The area [`DrawText`](./DrawText.md) covers with the same text, position and font, in the units of the layer the text is drawn on.
+The area [`DrawText`](./DrawText.md) covers with the same text, position, font and size, in the units of the layer the text is drawn on.
 
 ```csharp
-public Rectangle MeasureText(string text, Point position, Font font)
+public Rectangle MeasureText(string text, Point position, Font font, float size)
 ```
 
 | parameter | description |
@@ -11,10 +11,17 @@ public Rectangle MeasureText(string text, Point position, Font font)
 | text |  |
 | position | The top left corner of the text. |
 | font |  |
+| size | The size in points. |
 
 ## Return Value
 
 An empty area at *position* until the game has loaded its fonts, a few frames after startup.
+
+## Exceptions
+
+| exception | condition |
+| --- | --- |
+| ArgumentOutOfRangeException | *size* is not above 0 and at most 300, or *font* is not a font. |
 
 ## See Also
 

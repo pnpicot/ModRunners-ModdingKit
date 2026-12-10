@@ -18,13 +18,20 @@
 | class [CameraPlacingEventArgs](./ModRunners.Api.Cameras/CameraPlacingEventArgs.md) | Where the camera looks in this frame and how far it is zoomed out, which a handler can change. |
 | interface [ICamera](./ModRunners.Api.Cameras/ICamera.md) | The camera that shows the level: the part of it the screen shows, and how far it is zoomed out. In a match, it frames every runner still in the race around the front runner, and zooms out as they spread. In a Solo run, it follows the runner and looks ahead of its speed. It can shake, and the game keeps its view inside the level. |
 
+## ModRunners.Api.Characters namespace
+
+| public type | description |
+| --- | --- |
+| enum [CharacterFace](./ModRunners.Api.Characters/CharacterFace.md) | A face of a character's head. The match's HUD shows each runner's head with the face of what it does. |
+| interface [ICharacter](./ModRunners.Api.Characters/ICharacter.md) | A character players pick for their runner, with its skin variants. |
+
 ## ModRunners.Api.Drawing namespace
 
 | public type | description |
 | --- | --- |
 | struct [Color](./ModRunners.Api.Drawing/Color.md) | A color, with its opacity in [`A`](./ModRunners.Api.Drawing/Color/A.md). |
 | class [DrawEventArgs](./ModRunners.Api.Drawing/DrawEventArgs.md) | The canvas of the frame being drawn. |
-| enum [Font](./ModRunners.Api.Drawing/Font.md) | The game's fonts, by family and size in points. A 12 point font is about 15 pixels high. The game's language can add fallback faces for its characters. |
+| enum [Font](./ModRunners.Api.Drawing/Font.md) | The game's font families, drawn at any size ([`DrawText`](./ModRunners.Api.Drawing/ICanvas/DrawText.md)). The game's language can add fallback faces for its characters. |
 | enum [GameImage](./ModRunners.Api.Drawing/GameImage.md) | An image of the game's menus, for drawings in the game's style. |
 | interface [ICanvas](./ModRunners.Api.Drawing/ICanvas.md) | What a mod draws in the current frame. Each drawing goes to a [`Layer`](./ModRunners.Api.Drawing/Layer.md), in that layer's units, and only lasts this frame. A drawing on a layer the game does not show this frame is dropped. Within a layer, later drawings cover earlier ones. |
 | interface [IDrawing](./ModRunners.Api.Drawing/IDrawing.md) | What a mod draws on the screen. |
@@ -36,9 +43,13 @@
 
 | public type | description |
 | --- | --- |
-| interface [IKeyboard](./ModRunners.Api.Input/IKeyboard.md) | The keyboard, as gameplay reads it. Keys reach mods while the game's window is active, and while neither the chat, a popup, the player info nor the pause menu takes them. |
+| [Flags] enum [BindPlaces](./ModRunners.Api.Input/BindPlaces.md) | Where an action's binds act. The options panel marks a bind that another action also uses in one of its places. |
+| interface [IKeyboard](./ModRunners.Api.Input/IKeyboard.md) | The keyboard, as gameplay reads it, with the mouse's buttons and wheel and the controllers' buttons as keys (MouseLeft to MouseWheelDown, ControllerA to ControllerRight). Keys reach mods while the game's window is active, and while neither the chat, a popup, the player info nor the pause menu takes them. |
 | interface [IMouse](./ModRunners.Api.Input/IMouse.md) | The mouse, as the game's menus read it. |
-| enum [Key](./ModRunners.Api.Input/Key.md) | A key of the keyboard. `D0` to `D9` are the digits above the letters, `NumPad0` to `NumPad9` the numeric keypad's, and the `Oem` keys are punctuation keys whose symbols depend on the keyboard's layout. |
+| enum [Key](./ModRunners.Api.Input/Key.md) | A key of the keyboard, a button or wheel direction of the mouse (MouseLeft to MouseWheelDown), or a button of a controller (ControllerA to ControllerRight). `D0` to `D9` are the digits above the letters, `NumPad0` to `NumPad9` the numeric keypad's, and the `Oem` keys are punctuation keys whose symbols depend on the keyboard's layout. |
+| class [KeyBinds](./ModRunners.Api.Input/KeyBinds.md) | The binds of one action: up to [`MaxCount`](./ModRunners.Api.Input/KeyBinds/MaxCount.md) key combinations, any of which does it, in the order the player added them. No bind is an empty list. |
+| struct [KeyCombination](./ModRunners.Api.Input/KeyCombination.md) | A key and the modifiers held with it, such as Ctrl + Shift + A. A modifier alone, such as LeftShift, is a key without modifiers. |
+| [Flags] enum [KeyModifiers](./ModRunners.Api.Input/KeyModifiers.md) | The modifiers held with a key, each from either side of the keyboard. |
 | class [KeyPressedEventArgs](./ModRunners.Api.Input/KeyPressedEventArgs.md) | A key the player pressed. |
 
 ## ModRunners.Api.Items namespace
@@ -88,9 +99,11 @@
 
 | public type | description |
 | --- | --- |
+| enum [Hazard](./ModRunners.Api.Levels/Hazard.md) | A level object that hurts the runners touching it: it knocks them out in a ranked match or with the Lethal Spikes modifier, and makes them tumble otherwise. |
 | interface [IImageColor](./ModRunners.Api.Levels/IImageColor.md) | A main color of an object image's art ([`Colors`](./ModRunners.Api.Levels/IObjectImage/Colors.md)). |
 | interface [ILevel](./ModRunners.Api.Levels/ILevel.md) | The map being played, from when it is built at the start of a match to the end of the match. Every round of the match plays on it. |
 | interface [ILevelObject](./ModRunners.Api.Levels/ILevelObject.md) | An object a mapper placed on the map in the level editor, besides its tiles: a deco, a text, a gate, a lever, a trigger zone, a checkpoint, spikes and the rest, as the map's file holds it. It is the same on every game, whatever the player's Quality option, which only leaves some decos undrawn. |
+| interface [IMaps](./ModRunners.Api.Levels/IMaps.md) | The game's maps and their pictures. |
 | interface [IMechanism](./ModRunners.Api.Levels/IMechanism.md) | A part of the map whose state changes as runners play, such as a lever, a gate, a fall tile or an item pickup, or something a runner dropped on the map. The game puts the map's mechanisms back only when the map loads. |
 | interface [IObjectImage](./ModRunners.Api.Levels/IObjectImage.md) | An image of the map objects ([`ObjectImage`](./ModRunners.Api.Levels/ObjectImage.md)), and the main colors of its art. |
 | interface [IObjectLooks](./ModRunners.Api.Levels/IObjectLooks.md) | The looks of the map objects: the images their parts draw. An image is the same for every object that draws it, of one kind or of several, in matches, Solo runs and the level editor alike. |
@@ -98,6 +111,7 @@
 | class [LevelChangedEventArgs](./ModRunners.Api.Levels/LevelChangedEventArgs.md) | The level that was closed, and the one that was built. |
 | class [LevelState](./ModRunners.Api.Levels/LevelState.md) | The state of a level's mechanisms and of what runners dropped on it at one moment, from [`CaptureState`](./ModRunners.Api.Levels/ILevel/CaptureState.md), to put back with [`Restore`](./ModRunners.Api.Levels/ILevel/Restore.md). |
 | class [MapId](./ModRunners.Api.Levels/MapId.md) | Which map a level is, as the game tells maps apart: by where it comes from and its number there. Two maps can share a title, never a source and a number. |
+| enum [MapPicture](./ModRunners.Api.Levels/MapPicture.md) | One of a map's pictures ([`Picture`](./ModRunners.Api.Levels/IMaps/Picture.md)). |
 | enum [MapSource](./ModRunners.Api.Levels/MapSource.md) | Where a map comes from, which tells what its [`Number`](./ModRunners.Api.Levels/MapId/Number.md) is. |
 | enum [MechanismKind](./ModRunners.Api.Levels/MechanismKind.md) | What a mechanism is. |
 | enum [ObjectImage](./ModRunners.Api.Levels/ObjectImage.md) | An image of the map objects: the art that the objects of one kind, or of several, draw. It is the same for every object that draws it, so a change to it reaches every one of them ([`IObjectLooks`](./ModRunners.Api.Levels/IObjectLooks.md)). |
@@ -110,14 +124,28 @@
 | enum [BotDifficulty](./ModRunners.Api.Lobbies/BotDifficulty.md) | How well a bot plays, as the Add Bot option and the practice menu offer it. |
 | enum [GameMode](./ModRunners.Api.Lobbies/GameMode.md) |  |
 | interface [ILobby](./ModRunners.Api.Lobbies/ILobby.md) | The players and slots of the current game, from the character selection to the end of its matches. Story levels, the tutorial and local parties have one too, without a character selection. |
+| interface [IMapCard](./ModRunners.Api.Lobbies/IMapCard.md) | The map selection's card about the highlighted map, beside the grid: its title, its picture and its description, whose first line is the map's difficulty. There is one card for the whole screen, which shows the map of the last local player who moved. The game writes it when the map selection shows and each time a local player moves to another map. |
+| interface [IMapCardImage](./ModRunners.Api.Lobbies/IMapCardImage.md) | An image a mod added to the map selection's card ([`AddImage`](./ModRunners.Api.Lobbies/IMapCard/AddImage.md)). |
+| interface [IMapCardText](./ModRunners.Api.Lobbies/IMapCardText.md) | A text a mod added to the map selection's card ([`AddText`](./ModRunners.Api.Lobbies/IMapCard/AddText.md)). |
+| interface [IMapGrid](./ModRunners.Api.Lobbies/IMapGrid.md) | The map selection's grid: a tile for each official map, then the random map and the random workshop map. |
+| interface [IMapTile](./ModRunners.Api.Lobbies/IMapTile.md) | A tile of the map selection's grid, as it was when read. |
 | interface [IOpenLobbies](./ModRunners.Api.Lobbies/IOpenLobbies.md) | The quick match, ranked and custom lobbies other players host, as Steam lists them for this game's player. |
 | interface [IOpenLobby](./ModRunners.Api.Lobbies/IOpenLobby.md) | A lobby another player hosts and a player of this game could join, as its host advertises it. The same lobby is the same object in every search of the session. |
 | interface [ISlot](./ModRunners.Api.Lobbies/ISlot.md) | One of the places of a lobby, for a player or a bot. |
 | interface [ITeam](./ModRunners.Api.Lobbies/ITeam.md) | A team of the lobby: slots that play together. |
+| interface [IWorkshopList](./ModRunners.Api.Lobbies/IWorkshopList.md) | The map selection's workshop list, the panel of workshop maps beside the official maps' grid: its maps in sections, each sorted by the player's order. |
+| interface [IWorkshopMap](./ModRunners.Api.Lobbies/IWorkshopMap.md) | A map of the map selection's workshop list, with what the list knows of it, from Steam and from this session's lobbies. The game's sections list maps by these. |
+| interface [IWorkshopRow](./ModRunners.Api.Lobbies/IWorkshopRow.md) | A row the workshop list shows: a section's header line, or one of its maps. The list has a fixed number of rows, through which its lines scroll. |
+| interface [IWorkshopSection](./ModRunners.Api.Lobbies/IWorkshopSection.md) | A section of the map selection's workshop list: a header line, then the maps its rule takes, in the player's sort order. The game has seven, mods add their own ([`AddSection`](./ModRunners.Api.Lobbies/IWorkshopList/AddSection.md)), and any of them can be given another title, place or rule. |
 | enum [LobbyDistance](./ModRunners.Api.Lobbies/LobbyDistance.md) | How far an open lobby is, by the nearest of Steam's search distances that finds it. |
+| enum [MapCardKind](./ModRunners.Api.Lobbies/MapCardKind.md) | What the map selection's card shows. |
+| enum [MapTileKind](./ModRunners.Api.Lobbies/MapTileKind.md) | What a tile of the map selection's grid votes for. |
+| class [MapTileMark](./ModRunners.Api.Lobbies/MapTileMark.md) | An image or a text a tile of the map selection's grid shows ([`TileMark`](./ModRunners.Api.Lobbies/IMapGrid/TileMark.md)). Its sizes and its place are in widths of the tile's picture, which is square. |
 | class [SlotChangedEventArgs](./ModRunners.Api.Lobbies/SlotChangedEventArgs.md) | A slot got or lost its player or bot. |
 | [Flags] enum [SlotOptions](./ModRunners.Api.Lobbies/SlotOptions.md) | The options of an empty slot in the character selection of a custom match or a local party, which only the lobby's host sees. |
 | class [SlotReadyChangedEventArgs](./ModRunners.Api.Lobbies/SlotReadyChangedEventArgs.md) | A slot that got ready in the character selection, or cancelled. |
+| enum [WorkshopSectionKind](./ModRunners.Api.Lobbies/WorkshopSectionKind.md) | Which section of the map selection's workshop list a section is: one of the game's seven, listed in the order the game shows them, or a mod's. |
+| class [WorkshopTitleMark](./ModRunners.Api.Lobbies/WorkshopTitleMark.md) | An image a row of the workshop list shows beside a map's title ([`TitleMark`](./ModRunners.Api.Lobbies/IWorkshopList/TitleMark.md)). The list shows it as one of its own widgets: under the players' heads and the cursor, and moving with the row. |
 
 ## ModRunners.Api.Matches namespace
 
@@ -127,10 +155,11 @@
 | interface [IXpLine](./ModRunners.Api.Matches/IXpLine.md) | A line of the XP screen's panel: its text, and the XP it pays in the panel's left column. |
 | interface [IXpScreen](./ModRunners.Api.Matches/IXpScreen.md) | The XP screen ("Points!!!") the game shows after a match: a panel with its title, its lines and the total, then the level bar, the new unlocks and, in a ranked match, the ranked progress. Each game shows its own player's, and every game moves on when the host's timer ends. |
 | class [LineUpEventArgs](./ModRunners.Api.Matches/LineUpEventArgs.md) | The runners about to start a round, from the back of the start line to its front, in an order a handler can change. |
-| enum [OutCause](./ModRunners.Api.Matches/OutCause.md) | How a runner went out of a round. Every elimination is the camera's: the game keeps no cause, so it is read from the runner as it goes out. |
+| enum [OutCause](./ModRunners.Api.Matches/OutCause.md) | How a runner went out of a round. Every elimination of the race is the camera's: the game keeps no cause, so it is read from the runner as it goes out, as this game saw it. |
 | class [RoundEndedEventArgs](./ModRunners.Api.Matches/RoundEndedEventArgs.md) | A round that ended: its points are given, and every runner is placed for the next one. |
 | enum [RoundWinnerBanner](./ModRunners.Api.Matches/RoundWinnerBanner.md) | What the game does with its banner when a round is won: the winner's portrait slides across the screen with its points, and the new point pops in, on the banner and in the HUD. |
 | class [RoundWonEventArgs](./ModRunners.Api.Matches/RoundWonEventArgs.md) | A round that was just won: its winner, and how many points the win gives. |
+| class [RunnerKnockedOutEventArgs](./ModRunners.Api.Matches/RunnerKnockedOutEventArgs.md) | A runner knocked out: it falls, and the camera eliminates it as soon as it leaves the screen. |
 | class [RunnerOutEventArgs](./ModRunners.Api.Matches/RunnerOutEventArgs.md) | A runner eliminated from the round. |
 | class [XpAward](./ModRunners.Api.Matches/XpAward.md) | An XP award the XP screen pays: the match's result, a feat of the match, or a daily bonus. |
 | enum [XpLineKind](./ModRunners.Api.Matches/XpLineKind.md) | What a line of the XP screen's panel shows. |
@@ -139,9 +168,21 @@
 
 | public type | description |
 | --- | --- |
+| interface [IListAction](./ModRunners.Api.Menus/IListAction.md) | A button of the row under a list page's details ([`AddAction`](./ModRunners.Api.Menus/IListPage/AddAction.md)), which acts on the selected item. |
+| interface [IListFilter](./ModRunners.Api.Menus/IListFilter.md) | A filter of a list page's bar ([`AddFilter`](./ModRunners.Api.Menus/IListPage/AddFilter.md)), whose chosen value a mod can read, such as to show other items for it rather than to hide some. |
+| interface [IListPage](./ModRunners.Api.Menus/IListPage.md) | A page of the main menu in the look of the Mods page: its items as cards on the left, with a picture, a name, a line and badges, under a search and a bar of filters and sorts, and the selected item's details on the right, with a row of buttons at their bottom. It opens over the first page, the Multiplayer page or the Practice page, and goes back to it. |
 | interface [IMainMenu](./ModRunners.Api.Menus/IMainMenu.md) | The main menu: the buttons on the bottom left of its first page, and the buttons of its Multiplayer and Practice pages. |
 | interface [IMenuButton](./ModRunners.Api.Menus/IMenuButton.md) | A button a mod added to a menu. The game highlights it and lets the player reach it like its own buttons. |
 | interface [IMenuPage&lt;TButton&gt;](./ModRunners.Api.Menus/IMenuPage-1.md) | A page of the main menu with the game's entries in a column, such as the Multiplayer page. Buttons a mod adds go into that column. |
+| interface [IPauseMenu](./ModRunners.Api.Menus/IPauseMenu.md) | The pause menu of a match or a Solo run, with Continue and the entries of its mode. Offline it stops the game while it is open; online the match goes on behind it. |
+| class [ListBadge](./ModRunners.Api.Menus/ListBadge.md) | A word in a small tinted box that marks a list page's item ([`Badges`](./ModRunners.Api.Menus/ListItem/Badges.md)). |
+| class [ListFilterValue](./ModRunners.Api.Menus/ListFilterValue.md) | A value of a list page's filter ([`AddFilter`](./ModRunners.Api.Menus/IListPage/AddFilter.md)): its name, and the items it keeps. |
+| class [ListImage](./ModRunners.Api.Menus/ListImage.md) | An image of a list page's details' line, such as a player's head or avatar, or a point star. |
+| class [ListItem](./ModRunners.Api.Menus/ListItem.md) | An item of a list page ([`Items`](./ModRunners.Api.Menus/IListPage/Items.md)): a card in the list, and the details while it is selected. A change shows at the page's next [`Refresh`](./ModRunners.Api.Menus/IListPage/Refresh.md). |
+| class [ListItemEventArgs](./ModRunners.Api.Menus/ListItemEventArgs.md) | The item a list page's button acted on ([`Pressed`](./ModRunners.Api.Menus/IListAction/Pressed.md)). |
+| class [ListLine](./ModRunners.Api.Menus/ListLine.md) | A line of a list page's details ([`Details`](./ModRunners.Api.Menus/ListItem/Details.md)): texts and images side by side, from the left. A line of a single text wraps at the details' width; a line with images stays on one row, its last text cut with "...". |
+| abstract class [ListPiece](./ModRunners.Api.Menus/ListPiece.md) | A piece of a list page's details' line ([`ListLine`](./ModRunners.Api.Menus/ListLine.md)): a [`ListText`](./ModRunners.Api.Menus/ListText.md) or a [`ListImage`](./ModRunners.Api.Menus/ListImage.md). |
+| class [ListText](./ModRunners.Api.Menus/ListText.md) | A text of a list page's details' line. |
 | enum [MainMenuButton](./ModRunners.Api.Menus/MainMenuButton.md) | The game's buttons on the main menu, from top to bottom. The first three are bigger and spaced wider than the others. |
 | enum [MultiplayerMenuButton](./ModRunners.Api.Menus/MultiplayerMenuButton.md) | The game's buttons on the Multiplayer page, from top to bottom. |
 | enum [PracticeMenuButton](./ModRunners.Api.Menus/PracticeMenuButton.md) | The game's buttons on the Practice page, from top to bottom. |
@@ -157,6 +198,7 @@
 
 | public type | description |
 | --- | --- |
+| interface [IKeyBindsOption](./ModRunners.Api.Options/IKeyBindsOption.md) | An option of an action's binds ([`KeyBinds`](./ModRunners.Api.Options/IOptions/KeyBinds.md)). |
 | interface [IListField&lt;T&gt;](./ModRunners.Api.Options/IListField-1.md) | A field of a list's items, as declared with [`IListOption`](./ModRunners.Api.Options/IListOption.md). |
 | interface [IListItem](./ModRunners.Api.Options/IListItem.md) | One item of a list option ([`Items`](./ModRunners.Api.Options/IListOption/Items.md)). |
 | interface [IListItemValues](./ModRunners.Api.Options/IListItemValues.md) | The values of a default item being declared ([`AddDefault`](./ModRunners.Api.Options/IListOption/AddDefault.md)). |
@@ -164,6 +206,12 @@
 | interface [IOption&lt;T&gt;](./ModRunners.Api.Options/IOption-1.md) | One of the mod's options, as declared with [`IOptions`](./ModRunners.Api.Options/IOptions.md). |
 | interface [IOptions](./ModRunners.Api.Options/IOptions.md) | The mod's options, which the player edits in the game. Each is declared in [`OnLoad`](./ModRunners.Api/IMod/OnLoad.md), in the order the options page shows them, and its value is saved between starts. |
 | class [OptionChangedEventArgs&lt;T&gt;](./ModRunners.Api.Options/OptionChangedEventArgs-1.md) | An option's value, before and after a change. |
+
+## ModRunners.Api.Players namespace
+
+| public type | description |
+| --- | --- |
+| interface [IPlayers](./ModRunners.Api.Players/IPlayers.md) | The players of Steam, by the Steam id of their account ([`SteamId`](./ModRunners.Api.Lobbies/ISlot/SteamId.md)). |
 
 ## ModRunners.Api.Ranks namespace
 
@@ -195,6 +243,7 @@
 | [Flags] enum [RunnerControls](./ModRunners.Api.Runners/RunnerControls.md) | The controls a runner is played with: the keys or buttons its player presses, or a bot's choices in their place. Several are held at once. |
 | struct [RunnerOutline](./ModRunners.Api.Runners/RunnerOutline.md) | A line drawn around a runner's character, behind it, following the shape of its current animation frame, not its hitbox. The game draws none. |
 | class [RunnerState](./ModRunners.Api.Runners/RunnerState.md) | What a runner is at one moment, from [`CaptureState`](./ModRunners.Api.Runners/IRunner/CaptureState.md), to put back with [`Restore`](./ModRunners.Api.Runners/IRunner/Restore.md): where it is and how it moves, its jumps, wall hang, slide, boost and grapple, the hits and effects on it, its item and what its items sent out, its progress along the lap, the controls it holds, and how it is drawn. |
+| class [TumbleCause](./ModRunners.Api.Runners/TumbleCause.md) | What made a runner tumble: an item, with the runner whose item it is, or a hazard. Each is null when it is not the cause, and all are when a mod made the runner tumble or this game cannot tell. |
 
 ## ModRunners.Api.Screens namespace
 
@@ -262,5 +311,12 @@
 | struct [TilePalette](./ModRunners.Api.Tiles/TilePalette.md) | The two colors a tile is drawn with. The game's tiles are black, their main color, with white marks, their secondary color, on the faces that do something: a grapple ceiling's bottom edge, a wall jump face. |
 | enum [TileStyle](./ModRunners.Api.Tiles/TileStyle.md) | How a tile is drawn among the level editor's tiles of its [`TileType`](./ModRunners.Api.Tiles/TileType.md). A tile's style changes nothing of what it does. |
 | enum [TileType](./ModRunners.Api.Tiles/TileType.md) | What a tile does to runners and hooks. Every tile is solid. The level editor offers 16 tiles, and several of them are drawings of one type, such as the plain, stepped and checkered slopes ([`GetTileStyle`](./ModRunners.Api.Levels/ILevel/GetTileStyle.md)). |
+
+## ModRunners.Api.Windows namespace
+
+| public type | description |
+| --- | --- |
+| interface [IWindow](./ModRunners.Api.Windows/IWindow.md) | The game's window. While it does not have the focus, the game stops reading the keyboard, the mouse and the controllers, and goes on running and playing its sound. |
+| enum [WindowFlash](./ModRunners.Api.Windows/WindowFlash.md) | How long the window's taskbar button flashes ([`Flash`](./ModRunners.Api.Windows/IWindow/Flash.md)). |
 
 <!-- DO NOT EDIT: generated by xmldocmd for ModRunners.Api.dll -->
